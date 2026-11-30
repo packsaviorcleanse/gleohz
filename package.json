@@ -1,0 +1,119 @@
+{
+  "name": "screener-v2",
+  "private": true,
+  "version": "0.5.4",
+  "type": "module",
+  "description": "Multi-venue crypto screener with Vela charts and Pine scans",
+  "author": "Screener",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "sidecar": "tsx sidecar/server.ts",
+    "sidecar:build": "node electron/build-sidecar.mjs",
+    "electron:updater": "node electron/build-updater.mjs",
+    "electron:assets": "npm run build && npm run sidecar:build && npm run electron:updater",
+    "electron:start": "npm run electron:assets && electron .",
+    "electron:pack": "npm run electron:assets && node scripts/pack-app.mjs",
+    "electron:dist": "npm run electron:assets && node scripts/dist-app.mjs",
+    "library:catalog": "node scripts/build-library-catalog.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.84",
+    "@assistant-ui/react": "^0.15.32",
+    "@assistant-ui/react-markdown": "^0.14.24",
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@luxalgo/vela": "^0.11.2",
+    "@siebly/hyperliquid-api": "^1.0.5",
+    "ai": "^7.0.162",
+    "binance": "^3.7.0",
+    "bitget-api": "^3.3.0",
+    "bybit-api": "^4.9.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "coinbase-api": "^1.4.0",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^1.66.0",
+    "okx-api": "^3.2.11",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.3.1",
+    "tw-shimmer": "^0.4.14",
+    "ws": "^8.22.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.16",
+    "@screener/core": "file:core"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^5.1.2",
+    "electron": "^45.2.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.5",
+    "vitest": "^4.1.0"
+  },
+  "build": {
+    "appId": "com.screener.v2",
+    "productName": "Screener",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/main.cjs",
+      "electron/preload.cjs",
+      "electron/window-state.cjs",
+      "electron/external-links.cjs",
+      "electron/updater.cjs",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "dist-electron/sidecar.cjs",
+        "to": "sidecar.cjs"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "alexrichi",
+        "repo": "screener-v2"
+      }
+    ]
+  }
+}

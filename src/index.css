@@ -1,0 +1,653 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+@import "tw-shimmer";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  @keyframes collapsible-down {
+  from {
+    height: 0;
+    }
+  to {
+    height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+  }
+  @keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+  to {
+    height: 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --background: #030712;
+  --card: #0b1220;
+  --popover: #0f172a;
+  --muted: #111827;
+  --accent: #1f2937;
+  --border: #1f2937;
+  --input: #374151;
+  --foreground: #f3f4f6;
+  --muted-foreground: #9ca3af;
+  --primary: #465fff;
+  --primary-hover: #2b45e0;
+  --primary-soft: rgba(70, 95, 255, 0.15);
+  --primary-foreground: #ffffff;
+  --ring: #7592ff;
+  --destructive: #f23645;
+  --positive: #089981;
+  --negative: #f23645;
+  --radius: 0.375rem;
+
+  --pine-bg: #030712;
+  --pine-fg: #f3f4f6;
+  --pine-gutter-bg: #0b1220;
+  --pine-gutter: #64748b;
+  --pine-active-line: rgba(255, 255, 255, 0.03);
+  --pine-selection: rgba(70, 95, 255, 0.28);
+  --pine-caret: #465fff;
+  --pine-tooltip-bg: #1f2937;
+  --pine-tooltip-border: #475569;
+  --pine-keyword: #7592ff;
+  --pine-atom: #c2d6ff;
+  --pine-variable: #f3f4f6;
+  --pine-function: #c2d6ff;
+  --pine-namespace: #9cb9ff;
+  --pine-property: #c2d6ff;
+  --pine-number: #f0b90b;
+  --pine-string: #34d399;
+  --pine-comment: #6b7280;
+  --pine-meta: #7592ff;
+  --pine-operator: #9ca3af;
+  --pine-punctuation: #9ca3af;
+  --pine-invalid: #f23645;
+}
+
+html.light {
+  color-scheme: light;
+  --background: #f8fafc;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --muted: #f1f5f9;
+  --accent: #e2e8f0;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --primary: #465fff;
+  --primary-hover: #2b45e0;
+  --primary-soft: rgba(70, 95, 255, 0.1);
+  --primary-foreground: #ffffff;
+  --ring: #465fff;
+  --destructive: #e11d48;
+  --positive: #059669;
+  --negative: #e11d48;
+
+  --pine-bg: #ffffff;
+  --pine-fg: #0f172a;
+  --pine-gutter-bg: #f8fafc;
+  --pine-gutter: #94a3b8;
+  --pine-active-line: rgba(15, 23, 42, 0.035);
+  --pine-selection: rgba(70, 95, 255, 0.18);
+  --pine-caret: #465fff;
+  --pine-tooltip-bg: #f3f4f6;
+  --pine-tooltip-border: #94a3b8;
+  --pine-keyword: #2b45e0;
+  --pine-atom: #1a33b8;
+  --pine-variable: #0f172a;
+  --pine-function: #1a33b8;
+  --pine-namespace: #2b45e0;
+  --pine-property: #1a33b8;
+  --pine-number: #b45309;
+  --pine-string: #047857;
+  --pine-comment: #94a3b8;
+  --pine-meta: #2b45e0;
+  --pine-operator: #475569;
+  --pine-punctuation: #64748b;
+  --pine-invalid: #e11d48;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+select option,
+select optgroup {
+  background-color: var(--popover);
+  color: var(--foreground);
+}
+
+select optgroup {
+  color: var(--muted-foreground);
+}
+
+select option:checked {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-titlebar {
+  -webkit-app-region: drag;
+  /* Windows draws its window controls over the top-right corner. */
+  padding-right: calc(100vw - env(titlebar-area-width, 100vw));
+}
+
+.app-titlebar button,
+.app-titlebar input,
+.app-titlebar select,
+.app-titlebar [role='button'],
+.app-titlebar [draggable='true'] {
+  -webkit-app-region: no-drag;
+}
+
+/* Vela's active multi-cell ring uses fg-bright (white on dark, black on light).
+   Use the app accent at a soft alpha so the ring follows the theme. */
+html.dark .vela-ws-grid[data-multi='1'] .vela-cell[data-active='1']::after {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--ring) 72%, transparent);
+}
+
+html.light .vela-ws-grid[data-multi='1'] .vela-cell[data-active='1']::after {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--primary) 66%, transparent);
+}
+
+/* Vela paints the workspace splitter strips at an inline z-index 30, above its
+   floating (25) and maximized (26) side panels. Keep the strips above the chart
+   but below every panel, or the editor loses the pointer to the seam. */
+.vela-ws-splitter {
+  z-index: 20 !important;
+}
+
+/* Vela builds its floating menu/popover layers before the chart area and leaves
+   the positioner at z-index auto (the list inside carries the token z-index), so
+   the chart paints over an open timeframe dropdown. Lift the workspace's
+   floating layers above the chart, its topbar and the side panels; dialog
+   layers keep their own stacking. */
+.vela-workspace > .vela-ui-layer:not(.vela-dialog-backdrop):not(.vela-dialog-positioner) {
+  z-index: 50;
+}
+
+/* Vela's own alert toast duplicates the app-owned Alerts panel and notifications.
+   Only the kit toaster uses this slot; script and provider errors use `.vela-toast`,
+   so those stay visible. */
+.vela-workspace [data-slot='toast'] {
+  display: none !important;
+}
+
+/* Vela appends its in-chart settings dialogs (chart settings, indicator inputs,
+   drawing settings) to the chart cell and marks their backdrop/positioner
+   `data-contained`, so the cell's overflow clips them. On desktop, pin those
+   layers to the viewport: the dialog overlays the workspace instead of only the
+   cell. */
+.vela-workspace[data-layout='desktop'] [data-slot='dialog-backdrop'][data-contained],
+.vela-workspace[data-layout='desktop'] [data-slot='dialog-positioner'][data-contained] {
+  position: fixed !important;
+}
+
+/* Chart settings has no primary footer button of its own; the app adds one.
+   The secondary footer buttons use Vela's own .vela-sd-btn. */
+.vela-sd-btn[data-screener-primary] {
+  border-color: var(--vela-selected-bg);
+  background: var(--vela-selected-bg);
+  color: var(--vela-selected-fg);
+}
+
+.vela-sd-btn[data-screener-primary]:hover {
+  border-color: var(--vela-selected-bg);
+  background: var(--vela-selected-bg);
+  color: var(--vela-selected-fg);
+  opacity: 0.85;
+}
+
+/* The AI toggle sits at the top of Vela's shared drawing toolbar; the widget
+   attachment keeps it in place when the toolbar is rebuilt. */
+.screener-ai-rail {
+  position: relative;
+  display: flex;
+  width: 36px;
+  height: 44px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 4px auto 10px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--vela-fg, #d1d4dc) 16%, transparent);
+  border-radius: 7px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--vela-bg, #0b1220) 84%, #fff 16%) 0%,
+    color-mix(in srgb, var(--vela-bg, #0b1220) 92%, #000 8%) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 35%, transparent),
+    0 2px 5px color-mix(in srgb, #000 45%, transparent);
+  color: var(--vela-fg-muted, #8b93a7);
+  cursor: pointer;
+  transition:
+    color 90ms ease,
+    border-color 90ms ease,
+    box-shadow 90ms ease,
+    transform 90ms ease;
+}
+
+.screener-ai-rail:hover {
+  color: var(--vela-fg, #d1d4dc);
+  border-color: color-mix(in srgb, var(--vela-fg, #d1d4dc) 26%, transparent);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 35%, transparent),
+    0 4px 8px color-mix(in srgb, #000 48%, transparent);
+}
+
+.screener-ai-rail:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, #000 45%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #fff 8%, transparent),
+    0 1px 2px color-mix(in srgb, #000 40%, transparent);
+}
+
+.screener-ai-rail[data-active='true'] {
+  color: var(--primary-foreground);
+  border-color: color-mix(in srgb, var(--primary) 65%, #fff 20%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 80%, #fff 20%) 0%,
+    color-mix(in srgb, var(--primary) 82%, #000 18%) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 26%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 25%, transparent),
+    0 2px 8px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.screener-ai-rail-icon {
+  display: flex;
+}
+
+.screener-ai-rail-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.screener-ai-rail-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.screener-ai-rail::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -10px;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+/* The favorites caret is part of the Indicators control: drop the primary's
+   trailing hairline, close the topbar gap and square the shared edge. */
+.vela-widget-topbar .vela-widget-action-pin:has(> [data-action-id='indicators']) + .vela-sep {
+  display: none;
+}
+
+.vela-widget-topbar
+  .vela-widget-actions-left:has(> [data-action-id='screener-indicator-favorites']) {
+  margin-left: -4px;
+}
+
+.vela-widget-topbar [data-action-id='indicators'] {
+  padding-right: 2px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.vela-widget-topbar [data-action-id='screener-indicator-favorites'] {
+  width: 18px;
+  padding: 0;
+  justify-content: center;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* The screenshot lives at the top of the right rail. Hide the topbar copy with
+   CSS so Vela keeps the mod+alt+s chord registered. */
+.vela-widget-topbar .vela-widget-screenshot {
+  display: none;
+}
+
+/* The app's Layouts action is the only text action in the right cluster. Draw
+   hairlines in the neighbouring 4px gaps; panel toggles live in Vela's right
+   sidebar and use its own separators. */
+.vela-widget-topbar .vela-widget-action {
+  position: relative;
+}
+
+.vela-widget-topbar .vela-widget-action::before,
+.vela-widget-topbar .vela-widget-action::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.vela-widget-topbar .vela-widget-action::before {
+  left: -2px;
+}
+
+.vela-widget-topbar .vela-widget-action::after {
+  right: -2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1f2937 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #1f2937;
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #374151;
+  }
+
+  html.light * {
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  html.light *::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
+
+  html.light *::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+[data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-border: var(--border);
+  --normal-text: var(--foreground);
+  --success-bg: var(--popover);
+  --success-border: var(--border);
+  --success-text: var(--positive);
+  --error-bg: var(--popover);
+  --error-border: color-mix(in srgb, var(--negative) 40%, var(--border));
+  --error-text: var(--negative);
+}
+
+.screener-history-status {
+  position: absolute;
+  bottom: 28px;
+  left: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--popover) 88%, transparent);
+  color: var(--muted-foreground);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.screener-history-status[hidden] {
+  display: none;
+}
+
+.screener-history-status[data-kind='error'] {
+  color: var(--negative);
+}
+
+.screener-history-status[data-kind='loading']::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: screener-history-spin 0.7s linear infinite;
+}
+
+@keyframes screener-history-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screener-history-status[data-kind='loading']::before {
+    animation: none;
+    border-right-color: currentColor;
+  }
+}
+
+/* Bar replay: a separate topbar control after the Indicators group. */
+.screener-replay-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin-left: 2px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.screener-replay-action:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.screener-replay-action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.screener-replay-action svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+[data-layout='mobile'] .screener-replay-action {
+  border-left: 0;
+}
+
+/* A running replay owns the viewport; the renderer's jump-to-latest button
+   would glide it back to live bars while the replay is still active. */
+body[data-screener-replay='1'] button[aria-label='Scroll to most recent bar'] {
+  display: none !important;
+}
+
+/* HashHedge partner button in the app title bar. */
+.screener-hashhedge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.screener-hashhedge:hover {
+  background: var(--accent);
+}
+
+.screener-hashhedge:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.screener-hashhedge img {
+  display: block;
+  height: 16px;
+  width: auto;
+}
+
+html.light .screener-hashhedge-dark,
+html:not(.light) .screener-hashhedge-light {
+  display: none;
+}
+
+/* Monaco's hover and suggest popups need a shadow to separate them from the editor. */
+.monaco-resizable-hover,
+.suggest-widget,
+.parameter-hints-widget {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Vela's layout picker: the app's six asymmetric presets render as icon tiles. */
+.screener-layout-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 108px;
+  margin: 0 auto;
+}
+
+.screener-layout-preset {
+  display: inline-flex;
+  width: 100%;
+  height: 24px;
+  padding: 1px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+  transition:
+    opacity 0.12s ease,
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.screener-layout-preset:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.screener-layout-preset[data-checked='1'] {
+  opacity: 1;
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.screener-layout-preset svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@custom-variant data-open (&:where([data-state="open"], [data-open]:not([data-open="false"])));
+
+@custom-variant data-closed (&:where([data-state="closed"], [data-closed]:not([data-closed="false"])));
